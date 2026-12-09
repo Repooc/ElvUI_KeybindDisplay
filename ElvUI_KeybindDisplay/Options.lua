@@ -122,6 +122,31 @@ local function TextReplaceGroup()
 	return options
 end
 
+local function HelpGroup()
+	local help = ACH:Group(L["Help"], nil, 99, nil, nil, nil, false)
+	local support = ACH:Group(L["Support"], nil, 1)
+	help.args.support = support
+	support.inline = true
+
+	local links = {
+		{ 'wago', L["Wago Page"], 'https://addons.wago.io/addons/keybind-display-elvui-plugin' },
+		{ 'curse', L["Curseforge Page"], 'https://www.curseforge.com/wow/addons/keybinddisplay-elvui-plugin' },
+		{ 'git', L["Ticket Tracker"], 'https://github.com/Repooc/ElvUI_KeybindDisplay/issues' },
+		{ 'discord', L["Discord"], 'https://discord.com/channels/1162274244487561216/1266211031185756190' }
+	}
+	for index, link in ipairs(links) do
+		local url = link[3]
+		support.args[link[1]] = ACH:Execute(link[2], nil, index, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, url) end, nil, nil, 140)
+	end
+
+	local download = ACH:Group(L["Download"], nil, 2)
+	help.args.download = download
+	download.inline = true
+	download.args.development = ACH:Execute(L["Development Version"], L["Link to the latest development version."], 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://github.com/Repooc/ElvUI_KeybindDisplay/archive/refs/heads/main.zip') end, nil, nil, 140)
+
+	return help
+end
+
 local function GetMainCategory()
 	local rrp = E.Options.args.rrp
 	if not rrp then
@@ -164,11 +189,12 @@ end
 
 local function configTable()
 	local title = gsub(KD.Title, "^.-|r%s", "")
-	local kd = ACH:Group(title, nil, 6, 'tab', nil, nil, function() return not AB.Initialized end)
+	local kd = ACH:Group(title, nil, 6, 'tab')
 	local rrp = GetMainCategory()
 	rrp.args.kd = kd
 	KD.Options = kd
 	kd.args.version = ACH:Header(title..' — |cff99ff33'..KD.versionString..'|r', 0)
+	kd.args.help = HelpGroup()
 
 	local General = ACH:Group(L["General"], nil, 9, 'tree', nil, nil, function() return not AB.Initialized or _G.ElvUI_KeyBinder.active end)
 	kd.args.general = General
