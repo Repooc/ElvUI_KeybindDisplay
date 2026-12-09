@@ -74,7 +74,7 @@ local function TextReplaceGroup()
 
 	options.args.header1 = ACH:Header('Add New Text Replacement', 0, nil, nil, nil)
 	options.args.originalText = ACH:Input(L["Original Text"], nil, 1, nil, 'full', function() return tempTextReplacement.originalText end, function(_, value) tempTextReplacement.originalText = value end, nil, nil, function(_, value) if E.db.kd.replacements[value] then print(format(L["You are already replacing the keybind text, %s."], value)) return false end return true end)
-	options.args.newText = ACH:Input(L["New Text"], nil, 2, nil, 'full', function() return tempTextReplacement.newText end, function(_, value) tempTextReplacement.newText = value end, nil, nil, function(_, value) if not tempTextReplacement.originalText then print('Fill in the Original Text Box First!') return false elseif tempTextReplacement.originalText == value then print('Original and New Text can not be the same!') return false end return true end)
+	options.args.newText = ACH:Input(L["New Text"], nil, 2, nil, 'full', function() return tempTextReplacement.newText end, function(_, value) tempTextReplacement.newText = value end, nil, nil, function(_, value) if not tempTextReplacement.originalText or tempTextReplacement.originalText == '' then print('Fill in the Original Text Box First!') return false elseif tempTextReplacement.originalText == value then print('Original and New Text can not be the same!') return false end return true end)
 	options.args.add = ACH:Execute(L['Add'], nil, 3, AddNewText, nil, nil, 'full', nil, nil, function() return E.db.kd.replacements[tempTextReplacement.originalText] or not tempTextReplacement.originalText or tempTextReplacement.originalText == '' or not tempTextReplacement.newText or tempTextReplacement.newText == '' end, hidden)
 	options.args.header2 = ACH:Header(function() return (selectedHotKey and selectedHotKey ~= '') and format(L["Editing Keybind Text: %s"], selectedHotKey) or nil end, 4)
 
@@ -105,17 +105,17 @@ local function TextReplaceGroup()
 
 	TextReplaceOptions.args.newText = ACH:Input(L["Replace with: "], nil, 1, nil, 'full', function() return selectedNewText end, function(_, value) selectedNewText = value end, nil, nil,
 	function(_, value)
-		if selectedNewText == value then
-			print('Your your search text and replace text are the same values. Please change your replace value with something else.')
+		if selectedHotKey == value then
+			print('Original and New Text can not be the same!')
 			return false
-		elseif selectedNewText == '' or not selectedNewText or selectedHotKey == '' or not selectedHotKey then
+		elseif value == '' or not value or selectedHotKey == '' or not selectedHotKey then
 			return false
 		end
 
 		return true
 	end)
 
-	TextReplaceOptions.args.edit = ACH:Execute(ColorizeName(L['Edit'], '33ff33'), nil, 2, function() E.db.kd.replacements[selectedHotKey] = selectedNewText; KD:UpdateButtonDB('PEW') end, nil, nil, 'full', get, nil, function() local disabled = not selectedHotKey or not selectedNewText or (selectedHotKey == selectedNewText) return disabled end, function() return E.db.kd.replacements[selectedHotKey] == selectedNewText end)
+	TextReplaceOptions.args.edit = ACH:Execute(ColorizeName(L['Edit'], '33ff33'), nil, 2, function() E.db.kd.replacements[selectedHotKey] = selectedNewText; KD:UpdateButtonDB('PEW') end, nil, nil, 'full', get, nil, function() return not selectedHotKey or selectedHotKey == '' or not selectedNewText or selectedNewText == '' or selectedHotKey == selectedNewText end, function() return E.db.kd.replacements[selectedHotKey] == selectedNewText end)
 	TextReplaceOptions.args.delete = ACH:Execute(ColorizeName(L['Delete'], 'ff3333'), nil, 3, function() E.db.kd.replacements[selectedHotKey] = nil selectedHotKey = '' selectedNewText = '' KD:UpdateButtonDB('PEW') KD.Options.args.general.args.textreplacegroup.args.textreplaceoptions.name = '' end, nil, function() return L["Are you sure you want to delete this?"] end, 'full')
 	options.args.header3 = ACH:Header('', 9)
 
