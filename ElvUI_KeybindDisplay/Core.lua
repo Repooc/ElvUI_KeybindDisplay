@@ -70,10 +70,40 @@ local function GetOptions()
 	end
 end
 
+function KD:UpdateHotkeyWidth(button)
+	local hotkey = button.HotKey
+	if not hotkey or button.useMasque then return end
+
+	local width = hotkey:GetWidth()
+	local state = button.kdHotkeyWidth
+	if state and width ~= state.applied then
+		-- Preserve width changes made by ElvUI or the button template.
+		state.original = width
+	end
+
+	if KD.db.noTruncateAll or button.kd and button.kd.noTruncate then
+		if not state then
+			state = { original = width }
+			button.kdHotkeyWidth = state
+		end
+
+		hotkey:Width(button:GetWidth())
+		state.applied = hotkey:GetWidth()
+
+		if not button.kdWidthHooked then
+			button:HookScript('OnSizeChanged', function(button) KD:UpdateHotkeyWidth(button) end)
+			button.kdWidthHooked = true
+		end
+	elseif state then
+		hotkey:SetWidth(state.original)
+		button.kdHotkeyWidth = nil
+	end
+end
+
 function KD:FixKeybindText(button)
 	if not button then return end
 	local hotkey = button.HotKey
-	local oldWidth
+	KD:UpdateHotkeyWidth(button)
 
 	local binding, currentText, boundKeys
 	if button.keyBoundTarget then
@@ -84,20 +114,6 @@ function KD:FixKeybindText(button)
 	if binding then
 		boundKeys = {GetBindingKey(binding)}
 		currentText = boundKeys[1]
-	end
-
-	if not button.useMasque then
-		if button:GetWidth() ~= hotkey:GetWidth() then
-			oldWidth = hotkey:GetWidth()
-		end
-
-		if KD.db.noTruncateAll or button.kd and button.kd.noTruncate then
-			hotkey:Width(button:GetWidth())
-		else
-			if oldWidth then
-				hotkey:Width(oldWidth)
-			end
-		end
 	end
 
 	if currentText and currentText ~= _G.RANGE_INDICATOR then
