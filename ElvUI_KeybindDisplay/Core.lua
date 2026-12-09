@@ -12,8 +12,29 @@ Engine[5] = P
 Engine[6] = G
 _G[AddOnName] = Engine
 
+local GetAddOnMetadata = C_AddOns.GetAddOnMetadata or GetAddOnMetadata
+
 KD.Configs = {}
-KD.Title = C_AddOns.GetAddOnMetadata(AddOnName, 'Title')
+KD.Title = GetAddOnMetadata(AddOnName, 'Title')
+
+function KD:ParseVersionString()
+	local version = GetAddOnMetadata(AddOnName, 'Version') or ''
+	local prevVersion = GetAddOnMetadata(AddOnName, 'X-PreviousVersion') or '0.0.0'
+	if version == '' or strfind(version, 'project%-version') then
+		return prevVersion, prevVersion..'-git', nil, true
+	end
+
+	local release, extra = strmatch(version, '^v?(%d[%d.]*)(.*)')
+	if release and not strfind(release, '%.%.') and not strfind(release, '%.$') and (extra == '' or strfind(extra, '^[-+]')) then
+		return release, release..extra, extra ~= ''
+	end
+
+	-- Packager can use a bare commit hash when no release tag is available.
+	return prevVersion, version, true
+end
+
+KD.version, KD.versionString, KD.versionDev, KD.versionGit = KD:ParseVersionString()
+
 KD.barDefaults = {
 	bar1 = {
 		locale = L["Bar 1"], binding = 'ACTIONBUTTON', buttons = 12,
@@ -170,7 +191,7 @@ local function UpdateDB()
 end
 
 function KD:Initialize()
-	EP:RegisterPlugin(AddOnName, GetOptions)
+	EP:RegisterPlugin(AddOnName, GetOptions, nil, KD.versionString)
 	KD.db = E.db.kd
 
 	hooksecurefunc(E, 'UpdateDB', UpdateDB)

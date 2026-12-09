@@ -163,10 +163,12 @@ local function GetMainCategory()
 end
 
 local function configTable()
-	local kd = ACH:Group(gsub(KD.Title, "^.-|r%s", ""), nil, 6, 'tab', nil, nil, function() return not AB.Initialized end)
+	local title = gsub(KD.Title, "^.-|r%s", "")
+	local kd = ACH:Group(title, nil, 6, 'tab', nil, nil, function() return not AB.Initialized end)
 	local rrp = GetMainCategory()
 	rrp.args.kd = kd
 	KD.Options = kd
+	kd.args.version = ACH:Header(title..' — |cff99ff33'..KD.versionString..'|r', 0)
 
 	local General = ACH:Group(L["General"], nil, 9, 'tree', nil, nil, function() return not AB.Initialized or _G.ElvUI_KeyBinder.active end)
 	kd.args.general = General

@@ -1,7 +1,8 @@
 ﻿## Interface: 11509, 16001, 20506, 38002, 50504, 120107, 120200
 ## Title: |cff1784d1ElvUI|r |cff00FF98Keybind|r |cffA330C9Display|r
 ## Author: Repooc
-## Version: 1.4
+## Version: @project-version@
+## X-PreviousVersion: 1.4
 ## RequiredDeps: ElvUI
 ## DefaultState: Enabled
 ## X-Curse-Project-ID: 557231
