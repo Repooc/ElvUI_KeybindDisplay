@@ -23,6 +23,7 @@ local tbl = { [-1] = '|cff0080FFBlizzard|r Default' }
 local function SetupButtonOptions(barType, binding, numButtons, isPlayerBars)
 	local getValues, getButtonSetting, setButtonSetting
 	local HotKey
+	local description = L["Choose which assigned keybinding this button displays. This changes the displayed text only. Blizzard Default uses the first assigned keybinding."]
 	for i = 1, numButtons do
 		local command = AB:GetKeyTarget(binding, i)
 		getValues = function()
@@ -51,10 +52,10 @@ local function SetupButtonOptions(barType, binding, numButtons, isPlayerBars)
 		end
 
 		if isPlayerBars then
-			HotKey = ACH:Select(L["Button "]..i, nil, i, getValues, nil, nil, getButtonSetting, setButtonSetting)
+			HotKey = ACH:Select(L["Button "]..i, description, i, getValues, nil, nil, getButtonSetting, setButtonSetting)
 			KD.Options.args.playerbars.args[barType].args[''..i] = HotKey
 		else
-			HotKey = ACH:Select(L["Button "]..i, nil, i, getValues, nil, nil, getButtonSetting, setButtonSetting)
+			HotKey = ACH:Select(L["Button "]..i, description, i, getValues, nil, nil, getButtonSetting, setButtonSetting)
 			KD.Options.args[barType].args[''..i] = HotKey
 		end
 	end
@@ -63,7 +64,7 @@ end
 local function AddNewText()
 	local originalText = tempTextReplacement.originalText
 	if E.db.kd.replacements[originalText] then
-		print('Original Text already exsist!')
+		print(format(L["You are already replacing the keybind text, %s."], originalText))
 		return
 	elseif originalText and originalText ~= '' and not E.db.kd.replacements[originalText] then
 		E.db.kd.replacements[originalText] = tempTextReplacement.newText
@@ -78,16 +79,17 @@ local function AddNewText()
 end
 
 local function TextReplaceGroup()
-	local options = ACH:Group('', nil, 101, nil, nil, nil, function() return not AB.Initialized or _G.ElvUI_KeyBinder.active end)
+	local options = ACH:Group(L["Text Replacements"], nil, 101, nil, nil, nil, function() return not AB.Initialized or _G.ElvUI_KeyBinder.active end)
 	options.guiInline = true
 
-	options.args.header1 = ACH:Header('Add New Text Replacement', 0, nil, nil, nil)
-	options.args.originalText = ACH:Input(L["Original Text"], nil, 1, nil, 'full', function() return tempTextReplacement.originalText end, function(_, value) tempTextReplacement.originalText = value end, nil, nil, function(_, value) if E.db.kd.replacements[value] then print(format(L["You are already replacing the keybind text, %s."], value)) return false end return true end)
+	options.args.description = ACH:Description(L["Replacements match the entire keybind text, including capitalization, after any ElvUI shortening. Add a replacement below, or select an existing replacement to edit or delete."], -1)
+	options.args.header1 = ACH:Header(L["Add New Text Replacement"], 0)
+	options.args.originalText = ACH:Input(L["Original Text"], L["Enter the exact keybind text to replace, including any ElvUI abbreviations when shortening is enabled."], 1, nil, 'full', function() return tempTextReplacement.originalText end, function(_, value) tempTextReplacement.originalText = value end, nil, nil, function(_, value) if E.db.kd.replacements[value] then print(format(L["You are already replacing the keybind text, %s."], value)) return false end return true end)
 	options.args.newText = ACH:Input(L["New Text"], nil, 2, nil, 'full', function() return tempTextReplacement.newText end, function(_, value) tempTextReplacement.newText = value end, nil, nil, function(_, value) if not tempTextReplacement.originalText or tempTextReplacement.originalText == '' then print('Fill in the Original Text Box First!') return false elseif tempTextReplacement.originalText == value then print('Original and New Text can not be the same!') return false end return true end)
 	options.args.add = ACH:Execute(L['Add'], nil, 3, AddNewText, nil, nil, 'full', nil, nil, function() return E.db.kd.replacements[tempTextReplacement.originalText] or not tempTextReplacement.originalText or tempTextReplacement.originalText == '' or not tempTextReplacement.newText or tempTextReplacement.newText == '' end, hidden)
-	options.args.header2 = ACH:Header(function() return (selectedHotKey and selectedHotKey ~= '') and format(L["Editing Keybind Text: %s"], selectedHotKey) or nil end, 4)
+	options.args.header2 = ACH:Header(L["Edit or Delete a Replacement"], 4)
 
-	options.args.hotKeyList = ACH:Select(L["List of Replacements"], desc, 5,
+	options.args.hotKeyList = ACH:Select(L["Select a Replacement"], L["Choose a saved replacement to edit its text or delete it."], 5,
 	function()
 		local hotKeyList = {}
 		hotKeyList[''] = NONE
@@ -124,7 +126,7 @@ local function TextReplaceGroup()
 		return true
 	end)
 
-	TextReplaceOptions.args.edit = ACH:Execute(ColorizeName(L['Edit'], '33ff33'), nil, 2, function() E.db.kd.replacements[selectedHotKey] = selectedNewText; KD:UpdateButtonDB('PEW') end, nil, nil, 'full', get, nil, function() return not selectedHotKey or selectedHotKey == '' or not selectedNewText or selectedNewText == '' or selectedHotKey == selectedNewText end, function() return E.db.kd.replacements[selectedHotKey] == selectedNewText end)
+	TextReplaceOptions.args.edit = ACH:Execute(ColorizeName(L["Save Changes"], '33ff33'), L["Save the edited replacement text and update the action buttons."], 2, function() E.db.kd.replacements[selectedHotKey] = selectedNewText; KD:UpdateButtonDB('PEW') end, nil, nil, 'full', get, nil, function() return not selectedHotKey or selectedHotKey == '' or not selectedNewText or selectedNewText == '' or selectedHotKey == selectedNewText end, function() return E.db.kd.replacements[selectedHotKey] == selectedNewText end)
 	TextReplaceOptions.args.delete = ACH:Execute(ColorizeName(L['Delete'], 'ff3333'), nil, 3, function() E.db.kd.replacements[selectedHotKey] = nil selectedHotKey = '' selectedNewText = '' KD:UpdateButtonDB('PEW') KD.Options.args.general.args.textreplacegroup.args.textreplaceoptions.name = '' end, nil, function() return L["Are you sure you want to delete this?"] end, 'full')
 	options.args.header3 = ACH:Header('', 9)
 
@@ -207,8 +209,8 @@ local function configTable()
 
 	local General = ACH:Group(L["General"], nil, 9, 'tree', nil, nil, function() return not AB.Initialized or _G.ElvUI_KeyBinder.active end)
 	kd.args.general = General
-	General.args.shortElvUIText = ACH:Toggle(L["Use ElvUI Short Keybind Text"], desc, 1, tristate, confirm, width, function(info) return E.db.kd[info[#info]] end, function(info, value) E.db.kd[info[#info]] = value KD:UpdateButtonDB('PEW') end, disabled, hidden)
-	General.args.noTruncateAll = ACH:Toggle(L["Reduce Keybind Text Truncating"], L["This will utilize the width of the button for the keybind text which allows the text to not truncate so early."], 2, tristate, confirm, width, function(info) return E.db.kd[info[#info]] end, function(info, value) E.db.kd[info[#info]] = value KD:UpdateButtonDB('PEW') end, disabled, hidden)
+	General.args.shortElvUIText = ACH:Toggle(L["Use ElvUI Short Keybind Text"], L["Shorten modifier and key names using ElvUI abbreviations. Text replacements are applied afterward."], 1, nil, nil, nil, function(info) return E.db.kd[info[#info]] end, function(info, value) E.db.kd[info[#info]] = value KD:UpdateButtonDB('PEW') end)
+	General.args.noTruncateAll = ACH:Toggle(L["Reduce Keybind Text Truncating"], L["Give keybind text the full width of the button while keeping ElvUI's position and offsets. Text can extend outside the button when positioned there. Disable to restore normal text width. Does not change Masque sizing."], 2, nil, nil, nil, function(info) return E.db.kd[info[#info]] end, function(info, value) E.db.kd[info[#info]] = value KD:UpdateButtonDB('PEW') end)
 	General.args.textreplacegroup = TextReplaceGroup()
 
 	local PlayerBars = ACH:Group(L["Player Bars"], nil, 10, 'tree', nil, nil, function() return not AB.Initialized or _G.ElvUI_KeyBinder.active end)
