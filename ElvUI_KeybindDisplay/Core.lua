@@ -187,6 +187,7 @@ end
 
 local function UpdateDB()
 	KD.db = E.db.kd
+	KD:ResetReplacementEditor()
 	KD:UpdateButtonDB('PEW')
 end
 

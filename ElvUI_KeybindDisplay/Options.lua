@@ -2,8 +2,17 @@ local KD, E, L, V, P, G = unpack(select(2, ...))
 local ACH = E.Libs.ACH
 local AB = E.ActionBars
 
-local selectedHotKey, selectedNewText
+local selectedHotKey, selectedNewText = '', ''
 local tempTextReplacement = {}
+
+function KD:ResetReplacementEditor()
+	selectedHotKey, selectedNewText = '', ''
+	wipe(tempTextReplacement)
+
+	if KD.Options then
+		KD.Options.args.general.args.textreplacegroup.args.textreplaceoptions.name = ''
+	end
+end
 
 local function ColorizeName(name, color)
 	return format('|cFF%s%s|r', color or 'ffd100', name)
