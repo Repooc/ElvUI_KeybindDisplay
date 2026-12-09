@@ -1,6 +1,6 @@
 # Build and release setup
 
-Both workflows generate `.release/CHANGELOG.md` before packaging. The generated file is ignored by Git; it is supplied to BigWigs Packager as a manual changelog and saved with the build artifacts. No bot commit is created. GitHub Releases retains published release notes.
+Both workflows generate `.release/CHANGELOG.md` before packaging. The generated file is ignored by Git; it is supplied to BigWigs Packager as a manual changelog and saved with the build artifacts. Changelog generation does not create a bot commit. GitHub Releases retains published release notes.
 
 ## Commit subjects
 
@@ -21,6 +21,16 @@ Version tags use forms such as `0.1.0`, `v0.1.0`, or `0.2.0-beta.1`. Tag builds 
 Both workflows set ZIP filenames and upload labels to `ElvUI_KeybindDisplay-{project-version}`. Packager's `-n` argument uses a colon to separate the filename template from the upload label template. Providing only the filename leaves the upload label at its default.
 
 A `0.1.0` tag produces `ElvUI_KeybindDisplay-0.1.0.zip` and an `ElvUI_KeybindDisplay-0.1.0` label. Later development builds use Git's tag-distance version, such as `ElvUI_KeybindDisplay-0.1.0-3-gabcdef0`. Before any version tag exists, the version is the abbreviated commit SHA. Adding a version tag triggers the release workflow; it is a publishing action.
+
+## Unpackaged source version
+
+Keep `## Version: @project-version@` in the TOC. Packager replaces this token in distributed ZIPs. Unpackaged source uses `X-PreviousVersion` as its base and displays `<version>-git`, such as `1.4-git`.
+
+After successful packaging and publishing, a separate workflow job checks out current `main` and updates only `X-PreviousVersion` in `ElvUI_KeybindDisplay/ElvUI_KeybindDisplay.toc`. It commits the update as `chore(internal)` when that value changes. Release packages, artifacts, and generated changelogs retain their published contents. This job also runs if a later notification step fails after publishing succeeds.
+
+Only stable numeric tags, optionally prefixed with `v`, advance this fallback. Prerelease tags leave it unchanged. The updater checks the latest reachable stable tag by Git history, so delayed older jobs cannot replace a newer reachable release's fallback. Releases on a branch not merged into `main` are skipped.
+
+The job uses `GITHUB_TOKEN` with `contents: write`. Repository rules must allow this bot commit to `main`; a rejected push fails the job and can be retried after resolving that restriction.
 
 ## GitHub configuration
 
@@ -50,3 +60,5 @@ Addon support links to https://discord.com/channels/1162274244487561216/12662110
 Run `python .github/scripts/test_changelog.py` for isolated Git history tests. Run `python .github/scripts/changelog.py --output .release/CHANGELOG.md` (create `.release` first) to preview development notes without packaging, uploading, or sending Discord messages. Workflows and uploads still require an actual Actions run after secrets are configured.
 
 Run `python .github/scripts/test_announce_release.py` for embed and mocked send/publish tests. To inspect the JSON payload without a token or network calls, set `GITHUB_REF_NAME` and `GITHUB_REPOSITORY`, then run `python .github/scripts/announce_release.py --dry-run --changelog PATH_TO_CHANGELOG`.
+
+Run `python .github/scripts/test_update_source_version.py` for isolated Git-history tests of stable fallback updates, stale jobs, branch reachability, prereleases, and TOC preservation. Both workflows run these checks before packaging. The updater itself runs with `python .github/scripts/update_source_version.py --tag TAG`; it edits the local TOC when eligible but does not commit or push by itself.
