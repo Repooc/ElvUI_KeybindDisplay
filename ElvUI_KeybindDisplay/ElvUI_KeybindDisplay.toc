@@ -11,4 +11,5 @@
 
 Core.lua
 Profile.lua
+Locales\enUS.lua
 Options.lua

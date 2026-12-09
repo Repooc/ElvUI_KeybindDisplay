@@ -1,0 +1,35 @@
+-- English defaults for enUS/enGB and untranslated plugin text.
+local L = ElvUI[1].Libs.ACL:NewLocale('ElvUI', 'enUS', true, true)
+
+L["Add New Text Replacement"] = true
+L["AddOns on Curseforge"] = true
+L["AddOns on Wago"] = true
+L["Blizzard"] = true
+L["Choose a saved replacement to edit its text or delete it."] = true
+L["Choose which assigned keybinding this button displays. This changes the displayed text only. Blizzard Default uses the first assigned keybinding."] = true
+L["Curseforge Page"] = true
+L["Default"] = true
+L["Development Version"] = true
+L["Download"] = true
+L["Edit or Delete a Replacement"] = true
+L["Enter the exact keybind text to replace, including any ElvUI abbreviations when shortening is enabled."] = true
+L["Fill in the Original Text Box First!"] = true
+L["Give keybind text the full width of the button while keeping ElvUI's position and offsets. Text can extend outside the button when positioned there. Disable to restore normal text width. Does not change Masque sizing."] = true
+L["Link to the latest development version."] = true
+L["New Text"] = true
+L["Original Text"] = true
+L["Original and New Text can not be the same!"] = true
+L["Reduce Keybind Text Truncating"] = true
+L["Replace with: "] = true
+L["Replacements match the entire keybind text, including capitalization, after any ElvUI shortening. Add a replacement below, or select an existing replacement to edit or delete."] = true
+L["Save Changes"] = true
+L["Save the edited replacement text and update the action buttons."] = true
+L["Search for: |cff33ff33%s|r"] = true
+L["Select a Replacement"] = true
+L["Shorten modifier and key names using ElvUI abbreviations. Text replacements are applied afterward."] = true
+L["Supporters"] = true
+L["Text Replacements"] = true
+L["Ticket Tracker"] = true
+L["Use ElvUI Short Keybind Text"] = true
+L["Wago Page"] = true
+L["You are already replacing the keybind text, %s."] = true

@@ -18,7 +18,7 @@ local function ColorizeName(name, color)
 	return format('|cFF%s%s|r', color or 'ffd100', name)
 end
 
-local tbl = { [-1] = '|cff0080FFBlizzard|r Default' }
+local tbl = { [-1] = format('|cff0080FF%s|r %s', L["Blizzard"], L["Default"]) }
 
 local function SetupButtonOptions(barType, binding, numButtons, isPlayerBars)
 	local getValues, getButtonSetting, setButtonSetting
@@ -85,7 +85,7 @@ local function TextReplaceGroup()
 	options.args.description = ACH:Description(L["Replacements match the entire keybind text, including capitalization, after any ElvUI shortening. Add a replacement below, or select an existing replacement to edit or delete."], -1)
 	options.args.header1 = ACH:Header(L["Add New Text Replacement"], 0)
 	options.args.originalText = ACH:Input(L["Original Text"], L["Enter the exact keybind text to replace, including any ElvUI abbreviations when shortening is enabled."], 1, nil, 'full', function() return tempTextReplacement.originalText end, function(_, value) tempTextReplacement.originalText = value end, nil, nil, function(_, value) if E.db.kd.replacements[value] then print(format(L["You are already replacing the keybind text, %s."], value)) return false end return true end)
-	options.args.newText = ACH:Input(L["New Text"], nil, 2, nil, 'full', function() return tempTextReplacement.newText end, function(_, value) tempTextReplacement.newText = value end, nil, nil, function(_, value) if not tempTextReplacement.originalText or tempTextReplacement.originalText == '' then print('Fill in the Original Text Box First!') return false elseif tempTextReplacement.originalText == value then print('Original and New Text can not be the same!') return false end return true end)
+	options.args.newText = ACH:Input(L["New Text"], nil, 2, nil, 'full', function() return tempTextReplacement.newText end, function(_, value) tempTextReplacement.newText = value end, nil, nil, function(_, value) if not tempTextReplacement.originalText or tempTextReplacement.originalText == '' then print(L["Fill in the Original Text Box First!"]) return false elseif tempTextReplacement.originalText == value then print(L["Original and New Text can not be the same!"]) return false end return true end)
 	options.args.add = ACH:Execute(L['Add'], nil, 3, AddNewText, nil, nil, 'full', nil, nil, function() return E.db.kd.replacements[tempTextReplacement.originalText] or not tempTextReplacement.originalText or tempTextReplacement.originalText == '' or not tempTextReplacement.newText or tempTextReplacement.newText == '' end, hidden)
 	options.args.header2 = ACH:Header(L["Edit or Delete a Replacement"], 4)
 
@@ -117,7 +117,7 @@ local function TextReplaceGroup()
 	TextReplaceOptions.args.newText = ACH:Input(L["Replace with: "], nil, 1, nil, 'full', function() return selectedNewText end, function(_, value) selectedNewText = value end, nil, nil,
 	function(_, value)
 		if selectedHotKey == value then
-			print('Original and New Text can not be the same!')
+			print(L["Original and New Text can not be the same!"])
 			return false
 		elseif value == '' or not value or selectedHotKey == '' or not selectedHotKey then
 			return false
@@ -167,14 +167,14 @@ local function GetMainCategory()
 
 	-- Share the legacy library's category without replacing other plugins or Help.
 	if not rrp.args.help then
-		local help = ACH:Group('Help', nil, 99)
+		local help = ACH:Group(L["Help"], nil, 99)
 		rrp.args.help = help
-		help.args.support = ACH:Group('Support', nil, 1)
+		help.args.support = ACH:Group(L["Support"], nil, 1)
 		help.args.support.inline = true
 		local links = {
-			{ 'curse', 'AddOns on Curseforge', 'https://legacy.curseforge.com/members/repooc/projects' },
-			{ 'wago', 'AddOns on Wago', 'https://addons.wago.io/user/Repooc' },
-			{ 'discord', 'Discord', 'https://repoocreforged.dev/discord' }
+			{ 'curse', L["AddOns on Curseforge"], 'https://legacy.curseforge.com/members/repooc/projects' },
+			{ 'wago', L["AddOns on Wago"], 'https://addons.wago.io/user/Repooc' },
+			{ 'discord', L["Discord"], 'https://repoocreforged.dev/discord' }
 		}
 		for index, link in ipairs(links) do
 			local url = link[3]
@@ -190,7 +190,7 @@ local function GetMainCategory()
 			'Tsxy'
 		}
 		table.sort(supporters, function(a, b) return E:StripString(a) < E:StripString(b) end)
-		help.args.supporters = ACH:Group('Supporters', nil, 8)
+		help.args.supporters = ACH:Group(L["Supporters"], nil, 8)
 		help.args.supporters.inline = true
 		help.args.supporters.args.string = ACH:Description('|cff00FF98Repooc Reforged|r |cffA330C9Community|r|n'..table.concat(supporters, '|n'), 1, 'medium')
 	end
