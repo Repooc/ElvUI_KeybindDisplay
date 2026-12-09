@@ -7,9 +7,15 @@ P.kd = {
 	noTruncateAll = false,
 }
 
+KD.bindingDBKeys = {}
+
 for bar, values in pairs(KD.barDefaults) do
 	for i = 1, values.buttons do
-		P.kd.binding[values.binding..i] = {
+		local dbKey = values.binding..i
+		local command = E.ActionBars:GetKeyTarget(values.binding, i)
+		-- Keep profile keys stable when ElvUI uses different commands across clients.
+		KD.bindingDBKeys[command] = dbKey
+		P.kd.binding[dbKey] = {
 			bar = bar,
 			hotKey = -1,
 			noTruncate = false,

@@ -154,9 +154,9 @@ end
 
 function KD:UpdateButtonDB(specific)
 	for button in pairs(AB.handledbuttons) do
-		local binding = button.commandName or button.keyBoundTarget
+		local binding = button.keyBoundTarget or button.commandName
 		if binding then
-			button.kd = KD.db.binding[binding]
+			button.kd = KD.db.binding[KD.bindingDBKeys[binding] or binding]
 			if specific and (specific == 'PEW' or specific == binding) then
 				KD:FixKeybindText(button)
 			end

@@ -15,8 +15,9 @@ local function SetupButtonOptions(barType, binding, numButtons, isPlayerBars)
 	local getValues, getButtonSetting, setButtonSetting
 	local HotKey
 	for i = 1, numButtons do
+		local command = AB:GetKeyTarget(binding, i)
 		getValues = function()
-			local keys = {GetBindingKey(binding..i)}
+			local keys = {GetBindingKey(command)}
 			local save1 = tbl[-1]
 			wipe(tbl)
 			tbl[-1] = save1
@@ -29,15 +30,14 @@ local function SetupButtonOptions(barType, binding, numButtons, isPlayerBars)
 		end
 
 		getButtonSetting = function()
-			local command = binding..i
 			local keys = {GetBindingKey(command)}
-			if not tContains(keys, E.db.kd.binding[command].hotKey) then return -1 end
+			local buttonDB = E.db.kd.binding[binding..i]
+			if not tContains(keys, buttonDB.hotKey) then return -1 end
 
-			return E.db.kd.binding[command].hotKey
+			return buttonDB.hotKey
 		end
 		setButtonSetting = function(_, value)
-			local command = binding..i
-			E.db.kd.binding[command].hotKey = value
+			E.db.kd.binding[binding..i].hotKey = value
 			KD:UpdateButtonDB(command)
 		end
 
