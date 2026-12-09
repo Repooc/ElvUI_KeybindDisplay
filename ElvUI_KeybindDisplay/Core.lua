@@ -75,14 +75,15 @@ function KD:FixKeybindText(button)
 	local hotkey = button.HotKey
 	local oldWidth
 
-	local binding, currentText
+	local binding, currentText, boundKeys
 	if button.keyBoundTarget then
 		binding = button.keyBoundTarget
 	elseif button.commandName then
 		binding = button.commandName
 	end
 	if binding then
-		currentText = GetBindingKey(binding)
+		boundKeys = {GetBindingKey(binding)}
+		currentText = boundKeys[1]
 	end
 
 	if not button.useMasque then
@@ -100,7 +101,7 @@ function KD:FixKeybindText(button)
 	end
 
 	if currentText and currentText ~= _G.RANGE_INDICATOR then
-		if button.kd and button.kd.hotKey and button.kd.hotKey ~= -1 then
+		if button.kd and button.kd.hotKey and button.kd.hotKey ~= -1 and tContains(boundKeys, button.kd.hotKey) then
 			currentText = button.kd.hotKey
 		end
 
