@@ -160,7 +160,6 @@ function KD:Initialize()
 	hooksecurefunc(AB, 'FixKeybindText', KD.FixKeybindText)
 	KD:UpdateButtonDB('PEW')
 	AB:UpdateButtonSettings()
-	LibStub('RepoocReforged-1.0'):LoadMainCategory()
 end
 
 E.Libs.EP:HookInitialize(KD, KD.Initialize)

@@ -8,7 +8,6 @@
 ## X-Wago-ID: 5bGo2YK0
 ## IconTexture: Interface\AddOns\ElvUI_KeybindDisplay\Logo
 
-Profile.lua
-Libs\Load_Libs.xml
 Core.lua
+Profile.lua
 Options.lua
