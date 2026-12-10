@@ -2,7 +2,7 @@
 ## Title: |cff1784d1ElvUI|r |cff00FF98Keybind|r |cffA330C9Display|r
 ## Author: Repooc
 ## Version: @project-version@
-## X-PreviousVersion: 1.4
+## X-PreviousVersion: 1.5
 ## RequiredDeps: ElvUI
 ## DefaultState: Enabled
 ## X-Curse-Project-ID: 557231
