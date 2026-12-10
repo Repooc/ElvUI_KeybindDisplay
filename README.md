@@ -6,16 +6,46 @@
 
 # Keybind Display (ElvUI Plugin)
 
-**Do you wish you could change that 'SHIFT-6' keybind to show as 'Sh-6' instead of 'S6' that ElvUI displays?**  
-**What about when you setup 2 keybinds for a button and it always shows that one keybind but rather it show the other instead?**
-**Have you ever wondered why the keybind gets truncated when there is still plenty of room on the button for the text?**
+Keybind Display customizes the keybinding labels on ElvUI action buttons. Choose which assigned key to display, replace its text, add colors, and give long labels more room. Your actual keybindings stay unchanged.
 
-### Well now you are able to address these with this AddOn that is an ElvUI Plugin.
+## Setup
 
-## Keybind Display (ElvUI Plugin) Key Features
-- Ability to add color to the text (example: N2 with the N as red; |cffFF0000N|r2)
-- Ability to search and replace keybind text
-- Ability to set which keybind to display if you have more than one set for a button
-- Ability to allow the keybind text to use the whole width of the button to display the text instead of being truncated
+1. Install ElvUI and Keybind Display for your version of WoW.
+2. Enable ElvUI action bars for the buttons you want to customize.
+3. Open ElvUI settings with `/ec`, then select **Repooc Reforged Plugins > Keybind Display**.
+
+## Choose which key to display
+
+Open **Player Bars**, **Pet Bar**, or **Stance Bar**, then choose a button's displayed binding. **Blizzard Default** uses its first assigned keybinding. Other choices come from the keys already bound to that button.
+
+If a selected key is unbound, the label falls back to the first remaining key. The saved preference returns if that key is bound again.
+
+## Replace keybind text
+
+Open **General > Text Replacements**. Replacements match the whole keybind text, including capitalization, after optional ElvUI shortening.
+
+For example, with English ElvUI abbreviations and **Use ElvUI Short Keybind Text** enabled:
+
+1. Bind a button to `SHIFT-6`, which is shortened to `S6`.
+2. Enter `S6` as **Original Text** and `Sh-6` as **New Text**.
+3. Choose **Add**. The button displays `Sh-6`.
+
+With shortening disabled, use `SHIFT-6` as the original text instead. A rule for `S6` does not match `SHIFT-6`, and a rule for `S` does not replace part of `S6`.
+
+To change an existing rule, choose it under **Select a Replacement**, enter the replacement text, and choose **Save Changes**. **Delete** removes the rule and refreshes the button labels.
+
+WoW color codes work in replacement text. For example, replacing `N2` with `|cffFF0000N|r2` makes the `N` red while leaving the `2` in the normal text color.
+
+## Give text more room
+
+Enable **Reduce Keybind Text Truncating** to use the full button width for keybind text. ElvUI's text position and offsets are preserved, so text can extend outside the button when positioned there. The width follows button resizing while enabled; disabling the option restores normal text width.
+
+Masque-skinned buttons keep their skin's text sizing. Key selection and text replacements still apply.
+
+## Profiles and support
+
+Each ElvUI profile keeps its own text replacements and displayed-key choices. Save your changes before switching profiles.
+
+The addon's **Help** tab links to downloads and support. Include the addon version shown above the options when reporting an issue. Help remains available when ElvUI action bars are disabled.
 
 ![Demo Image](https://i.imgur.com/QgKZwcs.png)
