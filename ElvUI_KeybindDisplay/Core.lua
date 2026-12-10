@@ -124,14 +124,11 @@ end
 function KD:FixKeybindText(button)
 	if not button then return end
 	local hotkey = button.HotKey
+	local binding = button.keyBoundTarget or button.commandName
+	button.kd = binding and KD.db.binding[KD.bindingDBKeys[binding] or binding] or nil
 	KD:UpdateHotkeyWidth(button)
 
-	local binding, currentText, boundKeys
-	if button.keyBoundTarget then
-		binding = button.keyBoundTarget
-	elseif button.commandName then
-		binding = button.commandName
-	end
+	local currentText, boundKeys
 	if binding then
 		boundKeys = {GetBindingKey(binding)}
 		currentText = boundKeys[1]
