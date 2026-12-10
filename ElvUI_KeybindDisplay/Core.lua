@@ -128,6 +128,9 @@ function KD:FixKeybindText(button)
 	button.kd = binding and KD.db.binding[KD.bindingDBKeys[binding] or binding] or nil
 	KD:UpdateHotkeyWidth(button)
 
+	local config = button.config
+	if config and config.hideElements and config.hideElements.hotkey then return end
+
 	local currentText, boundKeys
 	if binding then
 		boundKeys = {GetBindingKey(binding)}
