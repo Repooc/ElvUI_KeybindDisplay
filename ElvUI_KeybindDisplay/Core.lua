@@ -198,7 +198,9 @@ function KD:Initialize()
 	hooksecurefunc(E, 'UpdateDB', UpdateDB)
 	hooksecurefunc(AB, 'FixKeybindText', KD.FixKeybindText)
 	KD:UpdateButtonDB('PEW')
-	AB:UpdateButtonSettings()
+	if AB.Initialized then
+		AB:UpdateButtonSettings()
+	end
 end
 
 E.Libs.EP:HookInitialize(KD, KD.Initialize)
