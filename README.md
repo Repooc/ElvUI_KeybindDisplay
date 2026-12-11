@@ -38,7 +38,7 @@ WoW color codes work in replacement text. For example, replacing `N2` with `|cff
 
 ## Give text more room
 
-Enable **Reduce Keybind Text Truncating** to use the full button width for keybind text. ElvUI's text position and offsets are preserved, so text can extend outside the button when positioned there. The width follows button resizing while enabled; disabling the option restores normal text width.
+Enable **Reduce Keybind Text Truncation** to use the full button width for keybind text. ElvUI's text position and offsets are preserved, so text can extend outside the button when positioned there. The width follows button resizing while enabled; disabling the option restores normal text width.
 
 Masque-skinned buttons keep their skin's text sizing. Key selection and text replacements still apply.
 
@@ -47,5 +47,11 @@ Masque-skinned buttons keep their skin's text sizing. Key selection and text rep
 Each ElvUI profile keeps its own text replacements and displayed-key choices. Save your changes before switching profiles.
 
 The addon's **Help** tab links to downloads and support. Include the addon version shown above the options when reporting an issue. Help remains available when ElvUI action bars are disabled.
+
+## Translations
+
+The `ElvUI_KeybindDisplay/Locales` folder contains a file for every language supported by ElvUI. `enUS.lua` supplies English text for both enUS and enGB. Other files list the same plugin-specific keys, ready to translate; labels already supplied by ElvUI use ElvUI's translations.
+
+In your language's file, replace `true` on the right side with a quoted translation. Keep the English key on the left unchanged. Leave `true` for untranslated entries to display English. Preserve placeholders such as `%s` and `%d`, along with WoW color codes such as `|cff33ff33` and `|r`. Save files as UTF-8.
 
 ![Demo Image](https://i.imgur.com/QgKZwcs.png)

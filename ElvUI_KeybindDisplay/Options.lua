@@ -22,7 +22,7 @@ local function ColorizeName(name, color)
 	return format('|cFF%s%s|r', color or 'ffd100', name)
 end
 
-local tbl = { [-1] = format('|cff0080FF%s|r %s', L["Blizzard"], L["Default"]) }
+local tbl = { [-1] = format('|cff0080FF%s|r %s', L["Blizzard"], L["DEFAULT"]) }
 
 local function SetupButtonOptions(barType, binding, numButtons, isPlayerBars)
 	local groups = isPlayerBars and KD.Options.args.playerbars.args or KD.Options.args
@@ -55,14 +55,14 @@ local function SetupButtonOptions(barType, binding, numButtons, isPlayerBars)
 			KD:UpdateButtonDB(command)
 		end
 
-		group.args[tostring(i)] = ACH:Select(L["Button "]..i, description, i, getValues, nil, nil, getButtonSetting, setButtonSetting)
+		group.args[tostring(i)] = ACH:Select(format(L["Button %d"], i), description, i, getValues, nil, nil, getButtonSetting, setButtonSetting)
 	end
 end
 
 local function AddNewText()
 	local originalText = tempTextReplacement.originalText
 	if E.db.kd.replacements[originalText] then
-		print(format(L["You are already replacing the keybind text, %s."], originalText))
+		print(format(L["A replacement already exists for \"%s\"."], originalText))
 		return
 	elseif originalText and originalText ~= '' and not E.db.kd.replacements[originalText] then
 		E.db.kd.replacements[originalText] = tempTextReplacement.newText
@@ -70,7 +70,7 @@ local function AddNewText()
 		selectedNewText = tempTextReplacement.newText
 		KD:UpdateButtonDB('PEW')
 
-		KD.Options.args.general.args.textreplacegroup.args.textreplaceoptions.name = format(L["Search for: |cff33ff33%s|r"], selectedHotKey)
+		KD.Options.args.general.args.textreplacegroup.args.textreplaceoptions.name = format(L["Original Text: |cff33ff33%s|r"], selectedHotKey)
 		tempTextReplacement.originalText = ''
 		tempTextReplacement.newText = ''
 	end
@@ -78,7 +78,7 @@ end
 
 local function ValidateOriginalText(_, value)
 	if E.db.kd.replacements[value] then
-		print(format(L["You are already replacing the keybind text, %s."], value))
+		print(format(L["A replacement already exists for \"%s\"."], value))
 		return false
 	end
 	return true
@@ -86,10 +86,10 @@ end
 
 local function ValidateNewText(_, value)
 	if not tempTextReplacement.originalText or tempTextReplacement.originalText == '' then
-		print(L["Fill in the Original Text Box First!"])
+		print(L["Enter Original Text first."])
 		return false
 	elseif tempTextReplacement.originalText == value then
-		print(L["Original and New Text can not be the same!"])
+		print(L["Original Text and New Text cannot be the same."])
 		return false
 	end
 	return true
@@ -112,12 +112,12 @@ end
 local function SelectReplacement(_, value)
 	selectedHotKey = value
 	selectedNewText = E.db.kd.replacements[selectedHotKey]
-	KD.Options.args.general.args.textreplacegroup.args.textreplaceoptions.name = format(L["Search for: |cff33ff33%s|r"], selectedHotKey)
+	KD.Options.args.general.args.textreplacegroup.args.textreplaceoptions.name = format(L["Original Text: |cff33ff33%s|r"], selectedHotKey)
 end
 
 local function ValidateEditedText(_, value)
 	if selectedHotKey == value then
-		print(L["Original and New Text can not be the same!"])
+		print(L["Original Text and New Text cannot be the same."])
 		return false
 	elseif value == '' or not value or selectedHotKey == '' or not selectedHotKey then
 		return false
@@ -161,9 +161,9 @@ local function TextReplaceGroup()
 	local TextReplaceOptions = ACH:Group('', nil, 8, nil, nil, nil, nil, function() return selectedHotKey == '' end)
 	options.args.textreplaceoptions = TextReplaceOptions
 	TextReplaceOptions.guiInline = true
-	TextReplaceOptions.args.newText = ACH:Input(L["Replace with: "], nil, 1, nil, 'full', function() return selectedNewText end, function(_, value) selectedNewText = value end, nil, nil, ValidateEditedText)
+	TextReplaceOptions.args.newText = ACH:Input(L["Replacement Text"], nil, 1, nil, 'full', function() return selectedNewText end, function(_, value) selectedNewText = value end, nil, nil, ValidateEditedText)
 	TextReplaceOptions.args.edit = ACH:Execute(ColorizeName(L["Save Changes"], '33ff33'), L["Save the edited replacement text and update the action buttons."], 2, SaveReplacement, nil, nil, 'full', nil, nil, EditDisabled, EditHidden)
-	TextReplaceOptions.args.delete = ACH:Execute(ColorizeName(L['Delete'], 'ff3333'), nil, 3, DeleteReplacement, nil, function() return L["Are you sure you want to delete this?"] end, 'full')
+	TextReplaceOptions.args.delete = ACH:Execute(ColorizeName(L['Delete'], 'ff3333'), nil, 3, DeleteReplacement, nil, function() return L["Are you sure you want to delete this text replacement?"] end, 'full')
 	options.args.header3 = ACH:Header('', 9)
 
 	return options
@@ -177,7 +177,7 @@ local function HelpGroup()
 
 	local links = {
 		{ 'wago', L["Wago Page"], 'https://addons.wago.io/addons/keybind-display-elvui-plugin' },
-		{ 'curse', L["Curseforge Page"], 'https://www.curseforge.com/wow/addons/keybinddisplay-elvui-plugin' },
+		{ 'curse', L["CurseForge Page"], 'https://www.curseforge.com/wow/addons/keybinddisplay-elvui-plugin' },
 		{ 'git', L["Ticket Tracker"], 'https://github.com/Repooc/ElvUI_KeybindDisplay/issues' },
 		{ 'discord', L["Discord"], 'https://discord.com/channels/1162274244487561216/1266211031185756190' }
 	}
@@ -208,7 +208,7 @@ local function GetMainCategory()
 		help.args.support = ACH:Group(L["Support"], nil, 1)
 		help.args.support.inline = true
 		local links = {
-			{ 'curse', L["AddOns on Curseforge"], 'https://legacy.curseforge.com/members/repooc/projects' },
+			{ 'curse', L["AddOns on CurseForge"], 'https://legacy.curseforge.com/members/repooc/projects' },
 			{ 'wago', L["AddOns on Wago"], 'https://addons.wago.io/user/Repooc' },
 			{ 'discord', L["Discord"], 'https://repoocreforged.dev/discord' }
 		}
@@ -246,7 +246,7 @@ local function configTable()
 	local General = ACH:Group(L["General"], nil, 9, 'tree', nil, nil, OptionsDisabled)
 	kd.args.general = General
 	General.args.shortElvUIText = ACH:Toggle(L["Use ElvUI Short Keybind Text"], L["Shorten modifier and key names using ElvUI abbreviations. Text replacements are applied afterward."], 1, nil, nil, nil, function(info) return E.db.kd[info[#info]] end, function(info, value) E.db.kd[info[#info]] = value KD:UpdateButtonDB('PEW') end)
-	General.args.noTruncateAll = ACH:Toggle(L["Reduce Keybind Text Truncating"], L["Give keybind text the full width of the button while keeping ElvUI's position and offsets. Text can extend outside the button when positioned there. Disable to restore normal text width. Does not change Masque sizing."], 2, nil, nil, nil, function(info) return E.db.kd[info[#info]] end, function(info, value) E.db.kd[info[#info]] = value KD:UpdateButtonDB('PEW') end)
+	General.args.noTruncateAll = ACH:Toggle(L["Reduce Keybind Text Truncation"], L["Give keybind text the full width of the button while keeping ElvUI's position and offsets. Text can extend outside the button when positioned there. Disable to restore normal text width. Does not change Masque sizing."], 2, nil, nil, nil, function(info) return E.db.kd[info[#info]] end, function(info, value) E.db.kd[info[#info]] = value KD:UpdateButtonDB('PEW') end)
 	General.args.textreplacegroup = TextReplaceGroup()
 
 	local PlayerBars = ACH:Group(L["Player Bars"], nil, 10, 'tree', nil, nil, OptionsDisabled)
@@ -259,11 +259,11 @@ local function configTable()
 	kd.args.stancebar = StanceBar
 
 	for i = 1, 10 do
-		local Bar = ACH:Group(L["Bar "]..i, nil, i, 'group', nil, nil)
+		local Bar = ACH:Group(format(L["Bar %d"], i), nil, i, 'group', nil, nil)
 		kd.args.playerbars.args['bar'..i] = Bar
 	end
 	for i = 13, 15 do
-		local Bar = ACH:Group(L["Bar "]..i, nil, i, 'group', nil, nil)
+		local Bar = ACH:Group(format(L["Bar %d"], i), nil, i, 'group', nil, nil)
 		kd.args.playerbars.args['bar'..i] = Bar
 	end
 	for bar, values in next, KD.barDefaults do
